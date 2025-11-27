@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Floor - Family Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Setup Screen -->
+    <div id="setupScreen" class="screen active">
+        <div class="setup-container">
+            <h1>The Floor - Family Edition</h1>
+            <!-- Folder Structure Tab -->
+            <div class="setup-section">
+                <h2>Setup from Folder Structure</h2>
+                <p class="help-text">Each player folder: PlayerName_Category (e.g., Alice_Movies, Bob_Sports)</p>
+                <button id="loadPlayersBtn" class="btn btn-primary">Load Players from Server</button>
+                <div id="playersLoading" class="hidden">Loading players...</div>
+                <div id="playersError" class="hidden" style="color: #ff6b6b; margin: 10px 0;"></div>
+                <div id="playersList" class="players-setup-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <h1>The Floor</h1>
+            <div class="header-buttons">
+                <button id="randomizeBtn" class="btn btn-secondary">🎲 Randomize</button>
+                <button id="resetGameBtn" class="btn btn-small">Reset Game</button>
+            </div>
+        </div>
+
+        <!-- Game Status Message -->
+        <div id="gameStatus" class="game-status">
+            <p>Click the Randomize button to select a challenger</p>
+        </div>
+
+        <div class="game-container">
+            <!-- Game Board -->
+            <div class="board-section">
+                <div id="gameBoard" class="game-board"></div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="leaderboard-section">
+                <h3>Leaderboard</h3>
+                <div id="leaderboard" class="leaderboard-list"></div>
+            </div>
+        </div>
+
+        <!-- Duel Screen Modal -->
+        <div id="duelScreen" class="modal-overlay hidden">
+            <div class="modal-content duel-modal">
+                <div class="duel-header">
+                    <div class="player-duel">
+                        <div id="challenger" class="player-info"></div>
+                        <span class="vs">VS</span>
+                        <div id="challenged" class="player-info"></div>
+                    </div>
+                    <div id="categoryDisplay" class="category-display"></div>
+                </div>
+
+                <div class="duel-content">
+                    <div id="questionDisplay" class="question-display">
+                        <img id="questionImage" src="" alt="Question">
+                    </div>
+
+                    <div class="timers-section">
+                        <div class="timer-box">
+                            <span id="timer1Name" class="timer-name"></span>
+                            <div id="timer1" class="timer active">10</div>
+                        </div>
+                        <div class="timer-box">
+                            <span id="timer2Name" class="timer-name"></span>
+                            <div id="timer2" class="timer">10</div>
+                        </div>
+                    </div>
+
+                    <div class="duel-controls">
+                        <button id="correctBtn" class="btn btn-primary btn-large">✓ Correct</button>
+                        <button id="passBtn" class="btn btn-secondary btn-large">↻ Pass</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Screen Modal -->
+        <div id="pauseScreen" class="modal-overlay hidden">
+            <div class="modal-content pause-modal">
+                <div class="pause-header">
+                    <h2>Game Paused</h2>
+                    <p>The page was reloaded during an active duel.</p>
+                </div>
+
+                <div class="pause-content">
+                    <div id="pausedDuelInfo" class="paused-duel-info"></div>
+
+                    <div class="pause-timer-section">
+                        <p>Set the timer for the active player:</p>
+                        <div class="timer-adjustment">
+                            <button id="pauseTimerMinus" class="timer-btn-large">−</button>
+                            <div id="pauseTimerDisplay" class="timer-display-large">10</div>
+                            <button id="pauseTimerPlus" class="timer-btn-large">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pause-controls">
+                    <button id="resumeGameBtn" class="btn btn-primary">▶ Resume Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Winner Screen Modal -->
+        <div id="winnerChoiceScreen" class="modal-overlay hidden">
+            <div class="modal-content winner-modal">
+                <div class="choice-header">
+                    <p id="winnerName"></p>
+                    <p>What would you like to do?</p>
+                </div>
+                <div class="choice-buttons">
+                    <button id="continuePlayBtn" class="btn btn-primary">Challenge Another Player</button>
+                    <button id="returnToFloorBtn" class="btn btn-secondary">Return to Floor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

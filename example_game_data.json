@@ -1,0 +1,144 @@
+{
+  "players": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "category": "Movies",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "jaws"
+        },
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "titanic"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Bob",
+      "category": "Animals",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "tiger"
+        },
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "lion"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Charlie",
+      "category": "Sports",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "basketball"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Diana",
+      "category": "Food",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "pizza"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Eve",
+      "category": "Geography",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "egypt"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Frank",
+      "category": "Technology",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "smartphone"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Grace",
+      "category": "Music",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "piano"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Henry",
+      "category": "History",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "napoleon"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Ivy",
+      "category": "Art",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "mona lisa"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Jack",
+      "category": "Science",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "atom"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Kate",
+      "category": "Literature",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "hamlet"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Leo",
+      "category": "Fashion",
+      "questions": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "answer": "dress"
+        }
+      ]
+    }
+  ]
+}

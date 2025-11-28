@@ -1,78 +1,20 @@
 # The Floor - Family Edition
 
-A web-based game app for playing "The Floor" with your family at home.
+A web-based game show experience for playing "The Floor" with your family at home.
 
 ## Getting Started
 
-### Quick Start with Player Folders (Recommended!)
+### Setup
 
-1. Create 12 player folders: `PlayerName_Category` (e.g., `Alice_Movies`, `Bob_Sports`)
-2. Add 60 images to each folder, named by their answer (e.g., `jaws.jpg`)
+1. Create 12 player folders in the `images/` directory with this naming format: `PlayerName_Category`
+   - Example: `Alice_Movies`, `Bob_Sports`, `Charlie_Animals`
+2. Add 60 images to each folder, named by their answer (e.g., `jaws.jpg`, `titanic.jpg`)
 3. Run `npm install && npm start`
-4. Click "Load Players from Server" and start playing!
+4. Open `http://localhost:3001` in your browser
+5. Click "Load Players from Server" to automatically load all players from the folder structure
+6. Start playing!
 
-See [PLAYER_FOLDER_SETUP.md](PLAYER_FOLDER_SETUP.md) for detailed instructions.
-
-### Other Setup Methods
-
-1. Open your browser to `http://localhost:3001`
-2. Choose your setup method:
-   - **Folder Structure** (Recommended): Images organized in category folders
-   - **Load from JSON**: Prepare a JSON file with all player data and upload it
-   - **Manual Entry**: Add each player's information one by one in the app
-
-## Setup Options
-
-### Option 1: Load from JSON
-
-1. Prepare a JSON file with this structure:
-```json
-{
-  "players": [
-    {
-      "id": 1,
-      "name": "Alice",
-      "category": "Movies",
-      "questions": [
-        {
-          "image": "data:image/png;base64,iVBORw0KG...",
-          "answer": "jaws"
-        },
-        {
-          "image": "data:image/png;base64,iVBORw0KG...",
-          "answer": "titanic"
-        }
-      ]
-    },
-    ...
-  ]
-}
-```
-
-2. Each player needs:
-   - **name**: Player's name
-   - **category**: Their category (e.g., Movies, Sports, Animals)
-   - **questions**: Array of 1-60 image/answer pairs
-     - Each question has an **image** (base64 encoded) and **answer**
-
-3. Images must be base64 encoded. You can convert images:
-   - Online: https://www.base64-image.de/
-   - Python script to batch convert multiple images
-   - Or upload images one-by-one using the Manual Entry method
-
-4. Upload the JSON file and click "Load Game"
-
-### Option 2: Manual Entry
-
-1. Click "+ Add Player" to add each of your 12 players
-2. For each player, enter:
-   - **Player name**
-   - **Category** they're an expert in (e.g., Movies, Sports, Animals)
-   - **Questions**: Click "+ Add Question" for each image/answer pair (up to 60 per player)
-     - Upload an image file for each question
-     - Enter the answer (what the image depicts)
-3. Click "Start Game" when all 12 players are entered with at least one question each
-4. Questions can be added/removed before starting the game
+For detailed folder setup instructions, see [PLAYER_FOLDER_SETUP.md](PLAYER_FOLDER_SETUP.md).
 
 ## Gameplay
 
@@ -80,75 +22,87 @@ See [PLAYER_FOLDER_SETUP.md](PLAYER_FOLDER_SETUP.md) for detailed instructions.
 
 1. **Player Selection**: The app randomly selects a challenger
 2. **Challenge**: The selected player clicks an adjacent player to challenge
-3. **Duel**: The two players go head-to-head using the challenged player's category:
-   - The challenged player's category is used for all questions
-   - 60 questions/images are available per category
-   - Players alternate turns, each has 45 seconds on the clock
-   - Each question is a new image from the challenged player's category
+3. **Duel**: The two players go head-to-head answering the challenged player's category:
+   - Questions come from the **challenged player's current category**
+   - Players alternate turns, each has a 10-second countdown timer
+   - Each correct answer or pass moves to the next question
    - Players take turns:
-     - **Correct Answer**: Question is answered correctly, turn passes to other player
-     - **Pass**: Skip the current question (timer keeps counting), next image shown
-     - **Timeout**: Player's 45-second timer runs out - they lose the duel
-4. **Territory**: The winner takes the loser's territory and they're eliminated
-5. **Winner's Choice**: The winner can either:
+     - **Correct Answer**: Player scores a point, turn passes to opponent
+     - **Pass**: Skip the current question, move to next image, timer keeps running
+     - **Timeout**: Player's timer runs out - opponent wins the duel
+4. **Territory Transfer**: The winner takes the loser's territory (all their squares) and they're eliminated
+5. **Category Assignment**:
+   - If the **challenger** wins: They keep their original category for future duels
+   - If the **challenged** player wins: They assume the challenger's category for future duels
+6. **Winner's Choice**: After winning, the winner can either:
    - Challenge another adjacent player (continue playing)
    - Return to the floor (random selector picks next challenger)
 
 ### Rules
 
-- Only challenge **adjacent** players (up, down, left, right - not diagonals)
-- Questions use the **challenged player's category**
-- Each category has 60 different images/answers to draw from
-- Players alternate turns, each with their own 45-second countdown timer
-- On your turn:
-  - **Submit**: Try to answer the current image (timer pauses for opponent)
-  - **Pass**: Skip the image, keep your timer running, move to next image
-  - **Hint**: Reveal the answer (for help if truly stuck)
-- Correct answers pass the turn to the opponent
-- When a player's timer hits 0, they lose the duel and are eliminated
-- Winner gains the loser's territory (displayed as "Xsq")
-- Game ends when only one player remains - they control the entire floor!
+- **Adjacent Challenge**: Only challenge **adjacent** players (up, down, left, right - no diagonals)
+- **Category System**:
+  - Duels always use the **challenged player's current category**
+  - Categories are tied to players and change hands when they win
+  - Each category has 60 different images/answers
+- **Timers**: Each player has a 10-second countdown during their turn
+- **Turns**:
+  - **Correct Answer**: Answer the image correctly to pass the turn to opponent
+  - **Pass**: Skip the image without losing your turn, keeps your timer running
+  - **Timeout**: When timer hits 0, you lose the duel and are eliminated
+- **Elimination**: When you lose a duel, you're eliminated from the game
+- **Territory**: Winner gains control of all the loser's squares (shown by color)
+- **Board Display**: Each square shows the player controlling it and their current active category
+- **Game End**: When only one player remains, they control the entire floor and win the game!
 
 ## Features
 
-- **4x3 Game Board**: Customized grid for 12 players
-- **Color-Coded Players**: Each player has a unique color
-- **Territory Tracking**: Shows how many squares each player controls
-- **Timer System**: Individual countdown timers for each player during duels
+- **4x3 Game Board**: Perfect grid layout for 12 players
+- **Color-Coded Players**: Each player has a unique, easily distinguishable color
+- **Territory Tracking**: Visually shows which squares each player controls (merged seamlessly)
+- **Category Assignment System**:
+  - Categories are dynamically assigned as players win duels
+  - Challenger wins = keeps original category
+  - Challenged wins = inherits challenger's category
+- **Smart Timer System**: 10-second individual countdown timers for each player during duels
 - **Visual Feedback**:
-  - Gold border: Selected challenger
-  - Cyan border: Available opponents to challenge
-  - Grayed out: Eliminated players
-- **Flexible Setup**: Choose between JSON upload or manual form entry
+  - Rocket emoji (🚀): Identifies the current challenger
+  - Cyan border: Available players to challenge
+  - Grayed out/eliminated: Players who have been knocked out
+- **Board Display**: Each square shows the controlling player's name and their current active category
+- **Game State Persistence**: Automatically saves game progress to browser storage (can resume if interrupted)
 
 ## Tips for Your Party
 
-- **Prepare Images Beforehand**: Have clear images that show what you're asking
-- **Keep Answers Simple**: Use single words or short phrases (answers are case-insensitive)
-- **Image Quality**: Use clear, recognizable images for better gameplay
-- **Have a Host**: Someone should manage the game and verify answers
-- **Group Size**: Works perfectly for 12 players, but you can modify the grid size in the code if needed
+- **Prepare Images Beforehand**: Have clear, recognizable images that everyone can identify
+- **Keep Answers Simple**: Use single words or short phrases (answers are case-insensitive and trimmed)
+- **Image Quality**: High-quality, distinct images make for better gameplay
+- **Have a Host**: Someone should monitor the game and verify answers during duels
+- **Folder Organization**: Ensure player folder names follow the exact format: `PlayerName_Category`
+- **Image Count**: Each player should have around 60 images to prevent running out of questions
 
 ## Technical Details
 
-- Pure HTML/CSS/JavaScript - no dependencies
-- Responsive design works on desktop and tablets
-- All data is stored in the browser (no server needed)
-- Open `index.html` directly in any modern browser
+- **Stack**: Pure HTML/CSS/JavaScript (no external dependencies)
+- **Setup**: Node.js with Express server for serving files and loading player data
+- **Data Loading**: Automatic folder-based player discovery (no manual JSON needed)
+- **Storage**: Game state persists in browser localStorage (allows mid-game interruption recovery)
+- **Grid**: Currently configured as 4 columns × 3 rows for 12 players
 
 ## Files
 
-- `index.html` - Main game interface
-- `styles.css` - Styling and layout
-- `game.js` - Game logic and mechanics
-- `example_game_data.json` - Example player data format
+- `index.html` - Main game interface and structure
+- `styles.css` - All styling and responsive design
+- `game.js` - Complete game logic, state management, and mechanics
+- `server.js` - Express server for API and file serving
 - `README.md` - This file
+- `PLAYER_FOLDER_SETUP.md` - Detailed folder setup instructions
 
 ## Customization
 
-To modify the grid size or other settings, edit `game.js`:
-- Grid size: Look for the `gameBoard` initialization (currently 4x3)
-- Timer duration: Change `timer1: 45` and `timer2: 45` to your preferred seconds
-- Colors: Modify the `getPlayerColor()` function
+To modify settings, edit `game.js`:
+- **Timer Duration**: Look for `timer1: 10` and `timer2: 10` (change 10 to your preferred seconds)
+- **Colors**: Modify the `getPlayerColor()` function to use different color schemes
+- **Grid Size**: Change the board initialization and corresponding CSS (currently hardcoded for 4x3)
 
-Enjoy your family party! 🎮
+Enjoy your family game night! 🎮
